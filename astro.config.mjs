@@ -3,8 +3,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://alanjgg.github.io',
-  base: '/my-portfolio',
+  site: 'https://alanguzman.dev',
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
   build: { assets: 'assets' },
