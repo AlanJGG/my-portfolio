@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Flow, Hop } from '../data/projects';
+import type { Flow, Hop } from '../../types';
 
 // Flattens the steps so each hop has an index; side-by-side hops share a step.
 function indexHops(flow: Flow) {

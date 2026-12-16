@@ -1,0 +1,32 @@
+---
+import { experience } from '../../data/experience';
+import { skills } from '../../data/skills';
+---
+<section id="experience" aria-labelledby="exp-title" class="grid gap-10 scroll-mt-6 lg:grid-cols-2">
+  <div class="flex flex-col gap-5">
+    <h2 id="exp-title" class="m-0 font-display text-3xl font-bold">Experience</h2>
+    <ol class="m-0 flex list-none flex-col gap-5 border-l-2 border-ink p-0 pl-5">
+      {experience.map((e) => (
+        <li class="relative">
+          <span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-ink bg-white"></span>
+          <p class="m-0 font-semibold">{e.role} · <span class="font-normal text-ink-2">{e.org}</span></p>
+          <p class="m-0 text-sm text-muted">{e.when}</p>
+          <p class="m-0 mt-1 text-[15px] text-ink-2">{e.note}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="flex flex-col gap-5">
+    <h2 class="m-0 font-display text-3xl font-bold">Skills</h2>
+    <dl class="m-0 flex flex-col gap-3">
+      {skills.map((s) => (
+        <div class="flex flex-col gap-1.5">
+          <dt class="text-sm font-semibold text-accent">{s.group}</dt>
+          <dd class="m-0 flex flex-wrap gap-1.5">
+            {s.items.map((i) => <span class="rounded-md bg-mist px-2.5 py-1 text-sm">{i}</span>)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

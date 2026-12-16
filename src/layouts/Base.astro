@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+import { site } from '../config/site';
+
+interface Props { title?: string; description?: string }
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -9,12 +12,14 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    {import.meta.env.PUBLIC_PREVIEW === '1' && <meta name="claude:search" content="Draft preview of a developer portfolio website. The home page shows projects as nodes of a running system map; clicking a node opens its case study in a side panel. Below are a plain-text project list, experience timeline, grouped skills, an about section and a contact band. Teal and white, Space Grotesk headings." />}
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d63'/%3E%3Ccircle cx='16' cy='10' r='3.5' fill='white'/%3E%3Ccircle cx='8' cy='23' r='3' fill='white'/%3E%3Ccircle cx='16' cy='23' r='3' fill='white'/%3E%3Ccircle cx='24' cy='23' r='3' fill='white'/%3E%3C/svg%3E" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#0b5d63" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" />

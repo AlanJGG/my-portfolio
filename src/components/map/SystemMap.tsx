@@ -1,26 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { projects, statusStyle, type Project } from '../data/projects';
-import { ago, fetchLatest, shortDate, type Activity } from '../data/github';
+import { projects } from '../../data/projects';
+import { ago, fetchLatest, shortDate, type Activity } from '../../lib/github';
 import ArchFlow from './ArchFlow';
+import StatusPill from './StatusPill';
 
 const CACHE = 'gh-activity-v1';
 
-function StatusPill({ p, onDark = false }: { p: Project; onDark?: boolean }) {
-  const s = statusStyle[p.status];
-  return (
-    <span className="flex items-center gap-1.5 text-[13px]" style={{ color: onDark ? '#ffffff' : s.text }}>
-      <span
-        className="status-dot inline-block h-2 w-2 rounded-full"
-        style={{ background: onDark ? '#b8f5d0' : s.dot, color: (onDark ? '#b8f5d0' : s.dot) + '66' }}
-      />
-      {p.statusLabel}
-    </span>
-  );
-}
+interface Props { activity?: Record<string, Activity> }
 
-interface Props { preview?: boolean; activity?: Record<string, Activity> }
-
-export default function SystemMap({ preview = false, activity: initial = {} }: Props) {
+export default function SystemMap({ activity: initial = {} }: Props) {
   const [selected, setSelected] = useState(1); // Fragments first: the strongest cloud story
   const [open, setOpen] = useState(false);
   const [activity, setActivity] = useState(initial);
@@ -30,7 +18,6 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
   useEffect(() => {
     setNow(Date.now());
     const tick = window.setInterval(() => setNow(Date.now()), 60000);
-    if (preview) return () => window.clearInterval(tick);
     try {
       const c = JSON.parse(sessionStorage.getItem(CACHE) ?? 'null');
       if (c && Date.now() - c.at < 600000) { setActivity((a) => ({ ...a, ...c.data })); return () => window.clearInterval(tick); }
@@ -48,7 +35,7 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
       try { sessionStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), data })); } catch { /* ignore */ }
     });
     return () => { ctrl.abort(); window.clearInterval(tick); };
-  }, [preview]);
+  }, []);
 
   const when = (iso: string) => (now ? ago(iso, now) : shortDate(iso));
   const newest = Object.values(activity).sort((a, b) => b.date.localeCompare(a.date))[0];
@@ -154,10 +141,7 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
 
         <div className="mt-6 flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-[13px] text-muted lg:mt-auto">
           <span>
-            Click a service, or use the arrow keys.{' '}
-            {preview
-              ? 'Commit times here are a snapshot; the published site reads them from GitHub on each visit.'
-              : 'Commit times come from GitHub; statuses updated December 2026.'}
+            Click a service, or use the arrow keys. Commit times come from GitHub.
           </span>
           <span>{projects.length} services · {live} live</span>
         </div>
@@ -198,9 +182,6 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
         </dl>
 
         {p.flows && <ArchFlow key={p.slug} flows={p.flows} />}
-        {preview && p.flowTodo && (
-          <p className="m-0 rounded-lg bg-[#fff4d6] px-3 py-2 text-[13px] text-[#6b4a00]">Draft note, not on the real site: {p.flowTodo}</p>
-        )}
 
         {open && p.sections.length > 0 && (
           <div className="flex flex-col gap-3 border-t border-line pt-3">
@@ -213,11 +194,6 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
           </div>
         )}
 
-        {preview && p.todo && (
-          <p className="m-0 rounded-lg bg-[#fff4d6] px-3 py-2 text-[13px] text-[#6b4a00]">
-            Draft note, not on the real site: {p.todo}
-          </p>
-        )}
 
         <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
           {p.sections.length > 0 && (

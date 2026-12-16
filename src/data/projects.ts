@@ -1,35 +1,5 @@
-// Every project on the system map. Statuses are set by hand: update them here.
-export type Status = 'live' | 'deploying' | 'demo' | 'in-progress';
-
-export interface Link { label: string; href: string }
-
-export interface Hop { name: string; sub: string; note: string }
-// A flow is a path through the system; a step with several hops runs them side by side.
-export interface Flow { name: string; steps: (Hop | Hop[])[] }
-
-export interface Project {
-  slug: string;
-  name: string;
-  tag: string;
-  status: Status;
-  statusLabel: string;
-  summary: string;
-  facts: { label: string; value: string }[];
-  sections: { title: string; body: string }[];
-  links: Link[];
-  repo?: string; // owner/name on GitHub, for live commit activity
-  snapshot?: { date: string; message: string; url: string }; // used when GitHub can't be reached
-  flows?: Flow[];
-  flowTodo?: string; // preview only
-  todo?: string; // shown only in the preview, remove before publishing
-}
-
-export const statusStyle: Record<Status, { dot: string; text: string }> = {
-  live: { dot: '#16a34a', text: '#0a6b3b' },
-  deploying: { dot: '#d97706', text: '#8a4b00' },
-  demo: { dot: '#0b5d63', text: '#0b5d63' },
-  'in-progress': { dot: '#9aa5a4', text: '#4a4f57' },
-};
+// Every service on the system map, in map order. Statuses are set by hand.
+import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
@@ -60,8 +30,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    flowTodo: 'Confirm how branches send their sales to the API, and fix this diagram if it works differently.',
-    todo: 'Add real numbers, screenshots and a demo video once it is installed (Jan 4).',
   },
   {
     slug: 'fragments',
@@ -145,29 +113,5 @@ export const projects: Project[] = [
       { title: 'What I did', body: 'Built the interface students use and connected it to the back-end services so materials load and filter correctly.' },
     ],
     links: [{ label: 'Live site', href: 'https://ema-eight.vercel.app/' }],
-    todo: 'Check the site is still online.',
   },
-];
-
-export const experience = [
-  { role: 'Recreation Leader', org: 'Seneca Athletics & Recreation', when: 'May 2026 – present', note: 'Plan and run Seneca’s recreation programs, helping students build their wellbeing and a good college experience.' },
-  { role: 'Resident Advisor', org: 'Seneca Polytechnic Residence', when: 'Jan 2026 – present', note: 'Support a community of about 100 residents through night rounds and the events I plan each month.' },
-  { role: 'Software Assistant', org: 'Brico Engineering, Torrance, USA', when: 'Apr 2025 – Jul 2025', note: 'Wrote Python scripts to sort and process 1,000+ engineering files for quotes.' },
-  { role: 'Front End Developer', org: 'Soluciones en TI, Mexico City', when: 'Aug 2023 – Aug 2024', note: 'Built web and mobile features with React, React Native, Next.js, Redux and TypeScript, including the CREAMEDIC app.' },
-];
-
-// Certifications, kept apart from projects. Status 'earned' or 'in-progress'.
-export const certifications: { name: string; issuer: string; status: 'earned' | 'in-progress'; when: string; href?: string }[] = [
-  { name: 'IBM Full Stack Software Developer Professional Certificate', issuer: 'IBM, on Coursera · 15 courses', status: 'earned', when: 'March 2026', href: 'https://coursera.org/verify/professional-cert/I637QHBCVVEY' },
-  { name: 'Google AI Essentials', issuer: 'Google, on Coursera · 5 courses', status: 'earned', when: 'April 2026', href: 'https://coursera.org/verify/specialization/FZMLKXV1IKII' },
-  { name: 'AWS Certified Developer – Associate', issuer: 'Amazon Web Services', status: 'in-progress', when: 'Preparing, exam by end of February 2027' },
-];
-
-export const skills = [
-  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'C++', 'SQL'] },
-  { group: 'Front end', items: ['React', 'React Native', 'Next.js', 'Redux', 'Tailwind CSS'] },
-  { group: 'Back end', items: ['Node.js', 'Express', 'Flask', 'REST APIs'] },
-  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'DynamoDB', 'S3'] },
-  { group: 'Cloud & DevOps', items: ['AWS ECS Fargate', 'ECR', 'Cognito', 'Docker', 'GitHub Actions', 'Linux'] },
-  { group: 'Testing', items: ['Jest', 'Supertest', 'Hurl'] },
 ];

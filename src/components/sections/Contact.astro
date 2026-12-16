@@ -1,0 +1,15 @@
+---
+import { site } from '../../config/site';
+const outline = 'rounded-lg border-[1.5px] border-white px-5 py-[11px] font-semibold text-white hover:bg-white/10';
+---
+<section id="contact" aria-labelledby="contact-title" class="flex flex-col items-start gap-5 rounded-[20px] bg-ink p-8 text-white scroll-mt-6 sm:p-12">
+  <h2 id="contact-title" class="m-0 font-display text-3xl font-bold">Looking for a Summer 2027 co-op.</h2>
+  <p class="m-0 max-w-[640px] text-[17px] text-[#d6ecea]">Software development or cloud. The fastest way to reach me is email or LinkedIn.</p>
+  <div class="flex flex-wrap gap-3">
+    <a href={`mailto:${site.email}`} class="rounded-lg bg-white px-5 py-3 font-semibold text-ink hover:bg-mist">Email me</a>
+    <a href={site.social.linkedin} target="_blank" rel="noopener" class={outline}>LinkedIn</a>
+    <a href={site.social.github} target="_blank" rel="noopener" class={outline}>GitHub</a>
+    {site.resumeUrl && <a href={site.resumeUrl} class={outline}>Resume (PDF)</a>}
+  </div>
+  <p class="m-0 text-[15px] text-[#d6ecea]">{site.email}</p>
+</section>

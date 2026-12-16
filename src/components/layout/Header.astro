@@ -1,0 +1,15 @@
+---
+import { site } from '../../config/site';
+---
+<header class="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-6 sm:px-10 lg:px-16">
+  <a href="#" class="font-display text-xl font-bold text-ink">{site.name}</a>
+  <nav aria-label="Main" class="flex items-center gap-5 text-[15px] sm:gap-7 sm:text-base">
+    {site.nav.map((n) => <a href={n.href} class="hidden text-ink hover:text-accent md:inline">{n.label}</a>)}
+    <a
+      href={site.resumeUrl ?? `mailto:${site.email}`}
+      class="rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:bg-accent-dark"
+    >
+      {site.resumeUrl ? 'Resume' : 'Email me'}
+    </a>
+  </nav>
+</header>

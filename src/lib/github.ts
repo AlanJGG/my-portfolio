@@ -1,4 +1,4 @@
-import { projects } from './projects';
+import { projects } from '../data/projects';
 
 export interface Activity { date: string; message: string; url: string; source: 'live' | 'build' | 'snapshot' }
 
