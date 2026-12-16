@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SystemMap from '../components/SystemMap';
-import { projects, experience, skills, statusStyle } from '../data/projects';
+import { projects, experience, skills, certifications, statusStyle } from '../data/projects';
 import { buildActivity } from '../data/github';
 
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
@@ -13,13 +13,14 @@ const activity = await buildActivity();
 const nav = [
   { href: '#map', label: 'System map' },
   { href: '#work', label: 'Work' },
+  { href: '#certifications', label: 'Certifications' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
 <Base
-  title="Alan Guzman · Software developer"
-  description="Software Development student at Seneca Polytechnic building full-stack and cloud applications. Open to a Summer 2027 co-op."
+  title="Alan Guzman · Software, cloud and AI"
+  description="Software Development student at Seneca Polytechnic who builds software products end to end. Open to a Summer 2027 co-op in software, cloud, AI engineering or technical project roles."
 >
   {preview && (
     <div class="bg-[#fff4d6] px-4 py-2 text-center text-[13px] text-[#6b4a00]">
@@ -43,7 +44,8 @@ const nav = [
       <div class="flex flex-col gap-3">
         <h1 id="hero-title" class="m-0 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">My portfolio is a running system.</h1>
         <p class="m-0 max-w-[760px] text-[17px] leading-relaxed text-ink-2">
-          Hi, I’m Alan. I build full-stack and cloud applications, from React front ends to containerized services on AWS.
+          Hi, I’m Alan. I build software products end to end, from React front ends to containerized services on AWS.
+          Development is my focus today, and I’m growing toward AI engineering and leading technical projects.
           Each project below is a service with its status. Software Development student at Seneca Polytechnic in Toronto,
           open to a <strong>Summer 2027 co-op</strong>.
         </p>
@@ -89,6 +91,20 @@ const nav = [
       </div>
     </section>
 
+    <section id="certifications" aria-labelledby="cert-title" class="flex flex-col gap-6 scroll-mt-6">
+      <h2 id="cert-title" class="m-0 font-display text-3xl font-bold">Certifications</h2>
+      <ul class="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+        {certifications.map((c) => (
+          <li class="flex flex-col gap-2 rounded-2xl border border-line p-5">
+            <span class="text-[13px] font-semibold" style={`color:${c.status === 'earned' ? statusStyle.live.text : statusStyle['in-progress'].text}`}>{c.status === 'earned' ? 'Earned' : 'In progress'}</span>
+            <h3 class="m-0 text-lg font-bold leading-snug">{c.name}</h3>
+            <p class="m-0 text-sm text-muted">{c.issuer} · {c.when}</p>
+            {c.href && <a href={c.href} target="_blank" rel="noopener" class="text-sm font-semibold text-accent hover:underline">See credential ↗</a>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section id="experience" aria-labelledby="exp-title" class="grid gap-10 lg:grid-cols-2">
       <div class="flex flex-col gap-5">
         <h2 id="exp-title" class="m-0 font-display text-3xl font-bold">Experience</h2>
@@ -123,14 +139,14 @@ const nav = [
       <div class="flex max-w-[720px] flex-col gap-4 text-[17px] leading-relaxed text-ink-2">
         <h2 id="about-title" class="m-0 font-display text-3xl font-bold text-ink">About</h2>
         <p class="m-0">I’m a Software Development (BSD) student at Seneca Polytechnic in Toronto, originally from Mexico. I like building software that solves real problems for real businesses. My current project, AlteniaVenta, is a point-of-sale and admin system for multi-branch tortilla shops, inspired by my family’s business.</p>
-        <p class="m-0">Before Seneca, I earned a technical diploma in programming at Instituto Politécnico Nacional (2023). I hold the IBM Full Stack Software Developer certificate and I’m working on IBM DevOps and Software Engineering. At Seneca I’m on the President’s Honour List with a 3.8 cumulative GPA, and I expect to graduate in 2028.</p>
-        <p class="m-0">At school I build cloud-native services on AWS with Docker, CI/CD pipelines and automated tests, and I’m preparing for the AWS Certified Developer – Associate exam. Outside of code, I’m a Resident Advisor and a team leader at Seneca Athletics &amp; Recreation, where I’ve learned to lead people and stay calm under pressure.</p>
+        <p class="m-0">Before Seneca, I earned a technical diploma in programming at Instituto Politécnico Nacional (2023). At Seneca I’m on the President’s Honour List with a 3.8 cumulative GPA, and I expect to graduate in 2028.</p>
+        <p class="m-0">At school I build cloud-native services on AWS with Docker, CI/CD pipelines and automated tests, and I’m preparing for the AWS Certified Developer – Associate exam. Outside of code, I’m a Resident Advisor for about 100 residents and a Recreation Leader at Seneca Athletics &amp; Recreation, where I plan and run recreation programs that help students look after their wellbeing and enjoy college.</p>
       </div>
     </section>
 
     <section id="contact" aria-labelledby="contact-title" class="flex flex-col items-start gap-5 rounded-[20px] bg-ink p-8 text-white scroll-mt-6 sm:p-12">
       <h2 id="contact-title" class="m-0 font-display text-3xl font-bold">Looking for a Summer 2027 co-op.</h2>
-      <p class="m-0 max-w-[640px] text-[17px] text-[#d6ecea]">Software development or cloud. The fastest way to reach me is email or LinkedIn.</p>
+      <p class="m-0 max-w-[640px] text-[17px] text-[#d6ecea]">Software development, cloud, AI engineering or technical project roles. The fastest way to reach me is email or LinkedIn.</p>
       <div class="flex flex-wrap gap-3">
         <a href={`mailto:${email}`} class="rounded-lg bg-white px-5 py-3 font-semibold text-ink hover:bg-mist">Email me</a>
         <a href="https://www.linkedin.com/in/alan-joseph-g/" target="_blank" rel="noopener" class="rounded-lg border-[1.5px] border-white px-5 py-[11px] font-semibold text-white hover:bg-white/10">LinkedIn</a>
