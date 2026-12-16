@@ -99,7 +99,7 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
             <span className="packet absolute left-1/2 top-0 -ml-[3px] h-1.5 w-1.5 rounded-full bg-accent" />
           </div>
           {/* bus, desktop only */}
-          <div className="relative hidden h-0.5 w-[84%] bg-ink md:block">
+          <div className="relative hidden h-0.5 bg-ink md:block" style={{ width: `calc(${((projects.length - 1) / projects.length) * 100}% + 2px)` }}>
             <span className="packet-x absolute -top-[2px] h-1.5 w-1.5 rounded-full bg-accent" />
             <span className="packet-x absolute -top-[2px] h-1.5 w-1.5 rounded-full bg-accent" style={{ animationDelay: '1.2s' }} />
           </div>
@@ -109,7 +109,8 @@ export default function SystemMap({ preview = false, activity: initial = {} }: P
           role="tablist"
           aria-label="Projects"
           aria-orientation="horizontal"
-          className="relative mt-0 grid grid-cols-1 gap-2 border-l-2 border-ink pl-4 md:grid-cols-5 md:border-l-0 md:pl-0"
+          className="relative mt-0 grid grid-cols-1 gap-2 border-l-2 border-ink pl-4 md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] md:border-l-0 md:pl-0"
+          style={{ ['--n' as string]: projects.length }}
         >
           {projects.map((proj, i) => {
             const isSel = i === selected;

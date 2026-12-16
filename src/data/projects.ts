@@ -38,13 +38,13 @@ export const projects: Project[] = [
     tag: 'POS · Electron',
     status: 'deploying',
     statusLabel: 'deploying',
-    summary: 'Point of sale and admin dashboard for multi-branch tortilla shops, inspired by my family’s business.',
+    summary: 'Point of sale and admin dashboard for small businesses with several branches.',
     facts: [
       { label: 'Built with', value: 'React, JavaScript, Electron, Express, SQLite' },
       { label: 'Runs as', value: 'A desktop POS per branch plus an admin dashboard' },
     ],
     sections: [
-      { title: 'Problem', body: 'Small tortilla businesses track sales, cash and inventory by hand across several branches, which makes daily numbers slow and error-prone.' },
+      { title: 'Problem', body: 'Small businesses with several branches track sales, cash and inventory by hand across several branches, which makes daily numbers slow and error-prone.' },
       { title: 'What I built', body: 'A desktop point-of-sale app for each branch and an admin dashboard to see sales and logistics across branches.' },
       { title: 'Also tried', body: 'A WhatsApp ordering bot prototype that collects client orders into a spreadsheet, so the shop stops taking orders by hand.' },
     ],
