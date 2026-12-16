@@ -9,7 +9,7 @@ const outline = 'rounded-lg border-[1.5px] border-white px-5 py-[11px] font-semi
     <a href={`mailto:${site.email}`} class="rounded-lg bg-white px-5 py-3 font-semibold text-ink hover:bg-mist">Email me</a>
     <a href={site.social.linkedin} target="_blank" rel="noopener" class={outline}>LinkedIn</a>
     <a href={site.social.github} target="_blank" rel="noopener" class={outline}>GitHub</a>
-    {site.resumeUrl && <a href={site.resumeUrl} class={outline}>Resume (PDF)</a>}
+    {site.resumeUrl && <a href={site.resumeUrl} target="_blank" class={outline}>Resume (PDF)</a>}
   </div>
   <p class="m-0 text-[15px] text-[#d6ecea]">{site.email}</p>
 </section>

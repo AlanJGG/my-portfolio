@@ -7,6 +7,7 @@ import { site } from '../../config/site';
     {site.nav.map((n) => <a href={n.href} class="hidden text-ink hover:text-accent md:inline">{n.label}</a>)}
     <a
       href={site.resumeUrl ?? `mailto:${site.email}`}
+      target={site.resumeUrl ? '_blank' : undefined}
       class="rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:bg-accent-dark"
     >
       {site.resumeUrl ? 'Resume' : 'Email me'}

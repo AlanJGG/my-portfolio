@@ -7,4 +7,5 @@ export const skills: SkillGroup[] = [
   { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'DynamoDB', 'S3'] },
   { group: 'Cloud & DevOps', items: ['AWS ECS Fargate', 'ECR', 'Cognito', 'Docker', 'GitHub Actions', 'Linux'] },
   { group: 'Testing', items: ['Jest', 'Supertest', 'Hurl'] },
+  { group: 'Spoken languages', items: ['Spanish (native)', 'English', 'French (basic)'] },
 ];

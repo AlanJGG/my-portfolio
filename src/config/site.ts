@@ -6,8 +6,8 @@ export const site = {
   description:
     'Software Development student at Seneca Polytechnic building full-stack and cloud applications. Open to a Summer 2027 co-op.',
   email: 'alanjguzmangutierrez@gmail.com',
-  // Set to '/resume.pdf' once the file is in public/.
-  resumeUrl: null as string | null,
+  resumeUrl: '/Alan_Guzman_Resume.pdf' as string | null,
+  ogImage: '/og-image.png',
   social: {
     linkedin: 'https://www.linkedin.com/in/alan-joseph-g/',
     github: 'https://github.com/AlanJGG',
