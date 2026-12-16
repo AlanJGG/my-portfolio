@@ -46,6 +46,7 @@ export const projects: Project[] = [
     sections: [
       { title: 'Problem', body: 'Small tortilla businesses track sales, cash and inventory by hand across several branches, which makes daily numbers slow and error-prone.' },
       { title: 'What I built', body: 'A desktop point-of-sale app for each branch and an admin dashboard to see sales and logistics across branches.' },
+      { title: 'Also tried', body: 'A WhatsApp ordering bot prototype that collects client orders into a spreadsheet, so the shop stops taking orders by hand.' },
     ],
     links: [],
     flows: [
@@ -122,11 +123,9 @@ export const projects: Project[] = [
     ],
     sections: [
       { title: 'What it does', body: 'Patients schedule lab tests, request ambulances, book online consultations and join video calls with doctors.' },
-      { title: 'What I did', body: 'Built new features, maintained the codebase and fixed bugs to keep the app fast and stable. I refactored part of the architecture to make the code easier to maintain.' },
-      { title: 'Results', body: 'Cut load time by about 40% and raised user engagement by about 25% with the new features.' },
+      { title: 'What I did', body: 'Built new features with reusable components, connected REST APIs and sign-up flows, and fixed bugs to keep the app fast and stable. I also refactored part of the architecture to make it easier to maintain.' },
     ],
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/creamedic-cl%C3%ADnica-digital/id1668020867' }],
-    todo: 'Keep the 40% and 25% only if you can explain how they were measured in an interview.',
   },
   {
     slug: 'ema',
@@ -142,10 +141,9 @@ export const projects: Project[] = [
     ],
     sections: [
       { title: 'What I did', body: 'Built the interface students use and connected it to the back-end services so materials load and filter correctly.' },
-      { title: 'Results', body: 'Students used the shared study resources about 20% more after launch.' },
     ],
     links: [{ label: 'Live site', href: 'https://ema-eight.vercel.app/' }],
-    todo: 'Check the site is still online, and keep the 20% only if you can back it up.',
+    todo: 'Check the site is still online.',
   },
   {
     slug: 'aws-developer',
@@ -161,17 +159,17 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
+  { role: 'Software Assistant', org: 'Brico Engineering, Torrance, USA', when: 'Apr 2025 – Jul 2025', note: 'Wrote Python scripts to sort and process 1,000+ engineering files for quotes, cutting the work from hours to minutes.' },
   { role: 'Front End Developer', org: 'Soluciones en TI, Mexico City', when: 'Aug 2023 – Aug 2024', note: 'Built web and mobile features with React, React Native, Next.js, Redux and TypeScript, including the CREAMEDIC app.' },
-  { role: 'Freelance Developer', org: 'Independent, Mexico City', when: '2024 – present', note: 'Web apps for small businesses, including AlteniaVenta for my family’s tortilla shops.' },
   { role: 'Resident Advisor', org: 'Seneca Polytechnic', when: 'current', note: 'Support residents, run community events and handle conflicts and emergencies.' },
   { role: 'Team Leader, Member at Large', org: 'Seneca Athletics & Recreation', when: 'current', note: 'Lead a student staff team and coordinate recreation programs.' },
 ];
 
 export const skills = [
-  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'SQL'] },
+  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'C++', 'SQL'] },
   { group: 'Front end', items: ['React', 'React Native', 'Next.js', 'Redux', 'Tailwind CSS'] },
-  { group: 'Back end', items: ['Node.js', 'Express', 'REST APIs'] },
-  { group: 'Data', items: ['MySQL', 'MongoDB', 'SQLite', 'DynamoDB', 'S3'] },
-  { group: 'Cloud & DevOps', items: ['AWS ECS Fargate', 'ECR', 'Cognito', 'Docker', 'GitHub Actions'] },
+  { group: 'Back end', items: ['Node.js', 'Express', 'Flask', 'REST APIs'] },
+  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'DynamoDB', 'S3'] },
+  { group: 'Cloud & DevOps', items: ['AWS ECS Fargate', 'ECR', 'Cognito', 'Docker', 'GitHub Actions', 'Linux'] },
   { group: 'Testing', items: ['Jest', 'Supertest', 'Hurl'] },
 ];
