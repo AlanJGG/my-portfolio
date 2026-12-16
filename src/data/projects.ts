@@ -68,7 +68,7 @@ export const projects: Project[] = [
     name: 'Fragments',
     tag: 'AWS · ECS Fargate',
     status: 'demo',
-    statusLabel: 'code on GitHub',
+    statusLabel: 'demo video',
     summary: 'Cloud-native REST microservice that stores text and image fragments and converts them on the fly through the Accept header.',
     facts: [
       { label: 'Built with', value: 'Node.js, Express 5, Amazon Cognito, S3, DynamoDB, sharp' },
@@ -81,7 +81,10 @@ export const projects: Project[] = [
       { title: 'Delivery', body: 'Every push runs linting, unit tests and Hurl integration tests in GitHub Actions, then builds the image, pushes it to Amazon ECR and deploys to ECS on Fargate.' },
       { title: 'Front end', body: 'fragments-ui, a web client to create, view, convert, edit and delete fragments.' },
     ],
-    links: [{ label: 'Code', href: 'https://github.com/AlanJGG/fragments' }],
+    links: [
+      { label: 'Demo video', href: 'https://youtu.be/K49dN2X2htQ' },
+      { label: 'Code', href: 'https://github.com/AlanJGG/fragments' },
+    ],
     repo: 'AlanJGG/fragments',
     snapshot: { date: '2026-12-15T06:52:09Z', message: '0.8.0', url: 'https://github.com/AlanJGG/fragments/commits' },
     flows: [
@@ -107,7 +110,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    todo: 'Add a short demo video when you record one. The AWS resources were shut down after the course.',
   },
   {
     slug: 'creamedic',
