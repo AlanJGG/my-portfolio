@@ -158,7 +158,7 @@ export const experience = [
 
 // Certifications, kept apart from projects. Status 'earned' or 'in-progress'.
 export const certifications: { name: string; issuer: string; status: 'earned' | 'in-progress'; when: string; href?: string }[] = [
-  { name: 'IBM Full Stack Software Developer Professional Certificate', issuer: 'IBM, on Coursera', status: 'earned', when: 'March 2025' },
+  { name: 'IBM Full Stack Software Developer Professional Certificate', issuer: 'IBM, on Coursera · 15 courses', status: 'earned', when: 'March 2026', href: 'https://coursera.org/verify/professional-cert/I637QHBCVVEY' },
   { name: 'IBM DevOps and Software Engineering Professional Certificate', issuer: 'IBM, on Coursera', status: 'in-progress', when: 'In progress' },
   { name: 'AWS Certified Developer – Associate', issuer: 'Amazon Web Services', status: 'in-progress', when: 'Preparing, exam by end of February 2027' },
 ];
