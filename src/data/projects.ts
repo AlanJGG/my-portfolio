@@ -68,7 +68,7 @@ export const projects: Project[] = [
     name: 'Fragments',
     tag: 'AWS · ECS Fargate',
     status: 'demo',
-    statusLabel: 'demo video',
+    statusLabel: 'code on GitHub',
     summary: 'Cloud-native REST microservice that stores text and image fragments and converts them on the fly through the Accept header.',
     facts: [
       { label: 'Built with', value: 'Node.js, Express 5, Amazon Cognito, S3, DynamoDB, sharp' },
@@ -107,7 +107,7 @@ export const projects: Project[] = [
         ],
       },
     ],
-    todo: 'Add the demo video link. The AWS resources were shut down after the course.',
+    todo: 'Add a short demo video when you record one. The AWS resources were shut down after the course.',
   },
   {
     slug: 'creamedic',
