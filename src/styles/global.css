@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #14161a;
+  --color-ink-2: #33373d;
+  --color-muted: #4a4f57;
+  --color-accent: #0b5d63;
+  --color-accent-dark: #063c40;
+  --color-mist: #f1f6f5;
+  --color-line: #c9d3d2;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+/* Requests travelling down the wires */
+@keyframes travel { from { transform: translateY(-8px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(var(--wire, 28px)); opacity: 0; } }
+@keyframes travelX { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.packet { animation: travel 1.6s linear infinite; }
+.packet-x { animation: travelX 2.4s linear infinite; }
+.status-dot { animation: pulse-ring 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .packet, .packet-x, .status-dot { animation: none; }
+  .packet, .packet-x { display: none; }
+}

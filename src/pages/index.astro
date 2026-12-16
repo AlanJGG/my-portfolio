@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import SystemMap from '../components/SystemMap';
+import { projects, experience, skills, statusStyle } from '../data/projects';
+import { buildActivity } from '../data/github';
+
+const preview = import.meta.env.PUBLIC_PREVIEW === '1';
+const year = new Date().getFullYear();
+const activity = await buildActivity();
+const nav = [
+  { href: '#map', label: 'System map' },
+  { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<Base
+  title="Alan Guzman · Software developer"
+  description="Software Development student at Seneca Polytechnic building full-stack and cloud applications. Open to a Summer 2027 co-op."
+>
+  {preview && (
+    <div class="bg-[#fff4d6] px-4 py-2 text-center text-[13px] text-[#6b4a00]">
+      Draft preview for Alan. Not published. Yellow notes mark what still needs your input.
+    </div>
+  )}
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
+
+  <header class="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-6 sm:px-10 lg:px-16">
+    <a href="#" class="font-display text-xl font-bold text-ink">Alan Guzman</a>
+    <nav aria-label="Main" class="flex items-center gap-5 text-[15px] sm:gap-7 sm:text-base">
+      {nav.map((n) => <a href={n.href} class="hidden text-ink hover:text-accent md:inline">{n.label}</a>)}
+      <a href="resume.pdf" class="rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:bg-accent-dark">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main" class="mx-auto flex max-w-[1280px] flex-col gap-24 px-5 pb-24 sm:px-10 lg:px-16">
+    <section id="map" aria-labelledby="hero-title" class="flex flex-col gap-7 scroll-mt-6">
+      <div class="flex flex-col gap-3">
+        <h1 id="hero-title" class="m-0 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">My portfolio is a running system.</h1>
+        <p class="m-0 max-w-[760px] text-[17px] leading-relaxed text-ink-2">
+          Hi, I’m Alan. I build full-stack and cloud applications, from React front ends to containerized services on AWS.
+          Each project below is a service with its status. Software Development student at Seneca Polytechnic in Toronto,
+          open to a <strong>Summer 2027 co-op</strong>.
+        </p>
+      </div>
+      <SystemMap client:load preview={preview} activity={activity} />
+    </section>
+
+    <section id="work" aria-labelledby="work-title" class="flex flex-col gap-6 scroll-mt-6">
+      <div>
+        <h2 id="work-title" class="m-0 font-display text-3xl font-bold">Every project, in plain text</h2>
+        <p class="m-0 mt-2 text-ink-2">The same work as the map, for quick reading.</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {projects.map((p) => (
+          <article id={`plain-${p.slug}`} class="flex flex-col gap-2 rounded-2xl border border-line p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="m-0 text-lg font-bold">{p.name}</h3>
+              <span class="text-[13px]" style={`color:${statusStyle[p.status].text}`}>{p.statusLabel}</span>
+            </div>
+            <p class="m-0 text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
+            <p class="m-0 text-sm text-muted">{p.facts[0]?.value}</p>
+            {p.sections.length > 0 && (
+              <details class="text-sm">
+                <summary class="cursor-pointer font-semibold text-accent">Case study</summary>
+                {p.sections.map((s) => (
+                  <p class="m-0 mt-2 leading-relaxed text-ink-2"><strong>{s.title}.</strong> {s.body}</p>
+                ))}
+                {p.flows?.map((f) => (
+                  <p class="m-0 mt-2 leading-relaxed text-ink-2">
+                    <strong>{f.name.replace('Trace a ', 'A ')}:</strong>{' '}
+                    {f.steps.map((st) => (Array.isArray(st) ? st.map((h) => h.name).join(' + ') : st.name)).join(' → ')}
+                  </p>
+                ))}
+              </details>
+            )}
+            {p.links.length > 0 && (
+              <div class="flex gap-4 text-sm font-semibold">
+                {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="text-accent hover:underline">{l.label} ↗</a>)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-title" class="grid gap-10 lg:grid-cols-2">
+      <div class="flex flex-col gap-5">
+        <h2 id="exp-title" class="m-0 font-display text-3xl font-bold">Experience</h2>
+        <ol class="m-0 flex list-none flex-col gap-5 border-l-2 border-ink p-0 pl-5">
+          {experience.map((e) => (
+            <li class="relative">
+              <span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-ink bg-white"></span>
+              <p class="m-0 font-semibold">{e.role} · <span class="font-normal text-ink-2">{e.org}</span></p>
+              <p class="m-0 text-sm text-muted">{e.when}</p>
+              <p class="m-0 mt-1 text-[15px] text-ink-2">{e.note}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="flex flex-col gap-5">
+        <h2 class="m-0 font-display text-3xl font-bold">Skills</h2>
+        <dl class="m-0 flex flex-col gap-3">
+          {skills.map((s) => (
+            <div class="flex flex-col gap-1.5">
+              <dt class="text-sm font-semibold text-accent">{s.group}</dt>
+              <dd class="m-0 flex flex-wrap gap-1.5">
+                {s.items.map((i) => <span class="rounded-md bg-mist px-2.5 py-1 text-sm">{i}</span>)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title" class="grid items-start gap-8 scroll-mt-6 md:grid-cols-[220px_1fr]">
+      <img src="alan.jpg" alt="Alan Guzman" width="220" height="220" class="aspect-square w-40 rounded-2xl object-cover object-[30%_45%] md:w-full" />
+      <div class="flex max-w-[720px] flex-col gap-4 text-[17px] leading-relaxed text-ink-2">
+        <h2 id="about-title" class="m-0 font-display text-3xl font-bold text-ink">About</h2>
+        <p class="m-0">I’m a Software Development (BSD) student at Seneca Polytechnic in Toronto, originally from Mexico. I like building software that solves real problems for real businesses. My current project, AlteniaVenta, is a point-of-sale and admin system for multi-branch tortilla shops, inspired by my family’s business.</p>
+        <p class="m-0">At school I build cloud-native services on AWS with Docker, CI/CD pipelines and automated tests, and I’m preparing for the AWS Certified Developer – Associate exam. Outside of code, I’m a Resident Advisor and a team leader at Seneca Athletics &amp; Recreation, where I’ve learned to lead people and stay calm under pressure.</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title" class="flex flex-col items-start gap-5 rounded-[20px] bg-ink p-8 text-white scroll-mt-6 sm:p-12">
+      <h2 id="contact-title" class="m-0 font-display text-3xl font-bold">Looking for a Summer 2027 co-op.</h2>
+      <p class="m-0 max-w-[640px] text-[17px] text-[#d6ecea]">Software development or cloud. The fastest way to reach me is LinkedIn or email.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.linkedin.com/in/alan-joseph-g/" target="_blank" rel="noopener" class="rounded-lg bg-white px-5 py-3 font-semibold text-ink hover:bg-mist">LinkedIn</a>
+        <a href="https://github.com/AlanJGG" target="_blank" rel="noopener" class="rounded-lg border-[1.5px] border-white px-5 py-[11px] font-semibold text-white hover:bg-white/10">GitHub</a>
+        <a href="resume.pdf" class="rounded-lg border-[1.5px] border-white px-5 py-[11px] font-semibold text-white hover:bg-white/10">Resume (PDF)</a>
+      </div>
+      {preview && <p class="m-0 rounded-lg bg-[#fff4d6] px-3 py-2 text-[13px] text-[#6b4a00]">Draft note: add the email you check today and your resume PDF.</p>}
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-[1280px] justify-between px-5 pb-10 text-sm text-muted sm:px-10 lg:px-16">
+    <span>© {year} Alan Guzman</span>
+    <span>Built with Astro, React and Tailwind</span>
+  </footer>
+</Base>
