@@ -153,13 +153,13 @@ export const experience = [
   { role: 'Recreation Leader', org: 'Seneca Athletics & Recreation', when: 'May 2026 – present', note: 'Plan and run Seneca’s recreation programs, helping students build their wellbeing and a good college experience.' },
   { role: 'Resident Advisor', org: 'Seneca Polytechnic Residence', when: 'Jan 2026 – present', note: 'Support a community of about 100 residents through night rounds and the events I plan each month.' },
   { role: 'Software Assistant', org: 'Brico Engineering, Torrance, USA', when: 'Apr 2025 – Jul 2025', note: 'Wrote Python scripts to sort and process 1,000+ engineering files for quotes.' },
-  { role: 'Software Developer', org: 'Soluciones en TI, Mexico City', when: 'Aug 2023 – Aug 2024', note: 'Built web and mobile features with React, React Native, Next.js, Redux and TypeScript, including the CREAMEDIC app.' },
+  { role: 'Front End Developer', org: 'Soluciones en TI, Mexico City', when: 'Aug 2023 – Aug 2024', note: 'Built web and mobile features with React, React Native, Next.js, Redux and TypeScript, including the CREAMEDIC app.' },
 ];
 
 // Certifications, kept apart from projects. Status 'earned' or 'in-progress'.
 export const certifications: { name: string; issuer: string; status: 'earned' | 'in-progress'; when: string; href?: string }[] = [
   { name: 'IBM Full Stack Software Developer Professional Certificate', issuer: 'IBM, on Coursera · 15 courses', status: 'earned', when: 'March 2026', href: 'https://coursera.org/verify/professional-cert/I637QHBCVVEY' },
-  { name: 'IBM DevOps and Software Engineering Professional Certificate', issuer: 'IBM, on Coursera', status: 'in-progress', when: 'In progress' },
+  { name: 'Google AI Essentials', issuer: 'Google, on Coursera · 5 courses', status: 'earned', when: 'April 2026', href: 'https://coursera.org/verify/specialization/FZMLKXV1IKII' },
   { name: 'AWS Certified Developer – Associate', issuer: 'Amazon Web Services', status: 'in-progress', when: 'Preparing, exam by end of February 2027' },
 ];
 
