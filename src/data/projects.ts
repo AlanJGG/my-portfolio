@@ -117,13 +117,16 @@ export const projects: Project[] = [
     summary: 'Mobile app that brings medical services into one place: lab tests, ambulances, online consultations and video calls with doctors.',
     facts: [
       { label: 'Built with', value: 'React Native, TypeScript, Redux' },
-      { label: 'Where', value: 'IT solutions startup' },
+      { label: 'Where', value: 'Soluciones en TI, 2023' },
+      { label: 'My role', value: 'Front-end developer' },
     ],
     sections: [
       { title: 'What it does', body: 'Patients schedule lab tests, request ambulances, book online consultations and join video calls with doctors.' },
+      { title: 'What I did', body: 'Built new features, maintained the codebase and fixed bugs to keep the app fast and stable. I refactored part of the architecture to make the code easier to maintain.' },
+      { title: 'Results', body: 'Cut load time by about 40% and raised user engagement by about 25% with the new features.' },
     ],
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/creamedic-cl%C3%ADnica-digital/id1668020867' }],
-    todo: 'Add your role (which screens or features) and dates.',
+    todo: 'Keep the 40% and 25% only if you can explain how they were measured in an interview.',
   },
   {
     slug: 'ema',
@@ -132,10 +135,17 @@ export const projects: Project[] = [
     status: 'live',
     statusLabel: 'live',
     summary: 'Virtual assistant that recommends study materials to students at CECyT 9, Instituto Politécnico Nacional.',
-    facts: [{ label: 'Built with', value: 'Next.js, TypeScript, Redux, Tailwind CSS' }],
-    sections: [],
+    facts: [
+      { label: 'Built with', value: 'React, Next.js, Node.js, Express, MySQL' },
+      { label: 'When', value: '2022, school project at IPN' },
+      { label: 'My role', value: 'Front end and its integration with the API' },
+    ],
+    sections: [
+      { title: 'What I did', body: 'Built the interface students use and connected it to the back-end services so materials load and filter correctly.' },
+      { title: 'Results', body: 'Students used the shared study resources about 20% more after launch.' },
+    ],
     links: [{ label: 'Live site', href: 'https://ema-eight.vercel.app/' }],
-    todo: 'Add your role, and check the site is still online.',
+    todo: 'Check the site is still online, and keep the 20% only if you can back it up.',
   },
   {
     slug: 'aws-developer',
@@ -151,8 +161,8 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
-  { role: 'Software Developer', org: 'IT solutions startup', when: 'about 1 year', note: 'Built the CREAMEDIC mobile app with React Native and TypeScript.' },
-  { role: 'Freelance Web Developer', org: 'Independent', when: 'about 1 year', note: 'Web apps for clients.' },
+  { role: 'Front End Developer', org: 'Soluciones en TI, Mexico City', when: 'Aug 2023 – Aug 2024', note: 'Built web and mobile features with React, React Native, Next.js, Redux and TypeScript, including the CREAMEDIC app.' },
+  { role: 'Freelance Developer', org: 'Independent, Mexico City', when: '2024 – present', note: 'Web apps for small businesses, including AlteniaVenta for my family’s tortilla shops.' },
   { role: 'Resident Advisor', org: 'Seneca Polytechnic', when: 'current', note: 'Support residents, run community events and handle conflicts and emergencies.' },
   { role: 'Team Leader, Member at Large', org: 'Seneca Athletics & Recreation', when: 'current', note: 'Lead a student staff team and coordinate recreation programs.' },
 ];
